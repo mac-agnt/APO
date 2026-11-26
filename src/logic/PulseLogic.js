@@ -1231,7 +1231,7 @@ export default class PulseLogic extends DCLogic {
   }
   componentWillUnmount(){ if (this._apoUn) this._apoUn(); if (this._uiUn) this._uiUn(); window.removeEventListener("hashchange", this._hash); window.removeEventListener("paste", this._paste); window.removeEventListener("resize", this._resize); window.removeEventListener("keydown", this._key); clearInterval(this._t); clearInterval(this._clockTimer); clearInterval(this._flapBoot); cancelAnimationFrame(this._raf); clearInterval(this._fallback); clearInterval(this._actTimer); clearInterval(this._kpiTimer); }
 
-  /* Home chat runs on the APO intent handler, which reads the shared store. */
+  /* Home chat runs on the API intent handler, which reads the shared store. */
   apoMsg(a){ return {role:"helios", full:a.text, words:a.text.split(" ").length, tool:a.tool, effect:a.effect, cols:a.cols, rows:a.rows, tableCols:a.tableCols, apoActions:a.actions}; }
   ask(q){
     const a = apoAnswer(q);
@@ -2541,7 +2541,7 @@ export default class PulseLogic extends DCLogic {
     const pillStyle = (active) => "height:30px;padding:0 15px;border:0;border-radius:var(--r-ctl,9px);cursor:pointer;font-size:12.5px;white-space:nowrap;transition:background .24s var(--ease),color .24s var(--ease);"
       + (active ? "background:var(--pill-bg);color:var(--pill-ink);font-weight:500;box-shadow:0 2px 5px rgba(0,0,0,.34),0 6px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.5);" : "background:none;color:var(--dim)");
 
-    const TASKS = [] /* template fixtures removed for the APO build; see src/apo */;
+    const TASKS = [] /* template fixtures removed for the API build; see src/apo */;
     const decorateTask = (t) => {
       const done = !!st.done[t.id];
       return Object.assign({}, t, {
@@ -2573,7 +2573,7 @@ export default class PulseLogic extends DCLogic {
     }));
     const queueTasks = (st.queue === "all" ? TASKS : TASKS.filter(t => t.queue.includes(st.queue))).map(decorateTask);
 
-    const APPROVALS = [] /* template fixtures removed for the APO build; see src/apo */;
+    const APPROVALS = [] /* template fixtures removed for the API build; see src/apo */;
     const bucketOf = (a) => a.status === "approved" ? "Decided"
       : a.steps.some(s => s.state === "pending" && s.who === BRAND.contactName) ? "Awaiting you" : "Awaiting others";
     const APPROVAL_COUNTS = {"Awaiting you":0, "Awaiting others":0, "Decided":0};
@@ -4263,8 +4263,8 @@ export default class PulseLogic extends DCLogic {
       })),
       notifGroups: [["EARLIER TODAY", 0]],
       deployment: [
-        {k:"Client", v:"apo-sales (provisional)", font:MONO},
-        {k:"App name", v:"APO Sales · Stock & Orders", font:"inherit"},
+        {k:"Client", v:"api-sales (provisional)", font:MONO},
+        {k:"App name", v:"API Sales · Stock & Orders", font:"inherit"},
         {k:"Accent", v:"oklch(0.86 0.19 118)", font:MONO},
         {k:"Terminology", v:"organisation → Customer / Supplier", font:"inherit"},
         {k:"Locale", v:"EUR · Europe/Dublin", font:"inherit"},

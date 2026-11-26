@@ -743,7 +743,7 @@ export default function Calendar({ v }: { v: any }) {
               {(["mine", "everyone"] as const).map((w) => (
                 <button key={w} data-hot={who === w ? "1" : undefined} onClick={() => { setWho(w); setMenu(null); }}>
                   <Ico d={w === "mine" ? "user" : "users"} size={15} />
-                  {w === "mine" ? "Mine" : "Everyone at APO Sales"}
+                  {w === "mine" ? "Mine" : "Everyone at API Sales"}
                   {who === w && <Ico d="check" size={13} sw={2.4} style={{ marginLeft: "auto" }} />}
                 </button>
               ))}

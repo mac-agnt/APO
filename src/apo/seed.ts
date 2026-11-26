@@ -68,11 +68,11 @@ export function makeSeed(now = Date.now()): ApoState {
     ],
     staff: [
       { id: "barry", name: "Barry Carolan", role: "Management", team: "Management", initials: "BC", fictional: false },
-      { id: "saoirse", name: "Saoirse Byrne", role: "Sales and customer orders", team: "Sales", email: "saoirse@apo-sales.example.com", initials: "SB", fictional: true },
-      { id: "liam", name: "Liam Walsh", role: "Goods in", team: "Warehouse", email: "liam@apo-sales.example.com", initials: "LW", fictional: true },
-      { id: "ciara", name: "Ciara Kelly", role: "Stock control", team: "Stock control", email: "ciara@apo-sales.example.com", initials: "CK", fictional: true },
-      { id: "dara", name: "Dara Murphy", role: "Picking and dispatch", team: "Warehouse", email: "dara@apo-sales.example.com", initials: "DM", fictional: true },
-      { id: "niamh", name: "Niamh Ryan", role: "Customer reporting and administration", team: "Administration", email: "niamh@apo-sales.example.com", initials: "NR", fictional: true },
+      { id: "saoirse", name: "Saoirse Byrne", role: "Sales and customer orders", team: "Sales", email: "saoirse@api-sales.example.com", initials: "SB", fictional: true },
+      { id: "liam", name: "Liam Walsh", role: "Goods in", team: "Warehouse", email: "liam@api-sales.example.com", initials: "LW", fictional: true },
+      { id: "ciara", name: "Ciara Kelly", role: "Stock control", team: "Stock control", email: "ciara@api-sales.example.com", initials: "CK", fictional: true },
+      { id: "dara", name: "Dara Murphy", role: "Picking and dispatch", team: "Warehouse", email: "dara@api-sales.example.com", initials: "DM", fictional: true },
+      { id: "niamh", name: "Niamh Ryan", role: "Customer reporting and administration", team: "Administration", email: "niamh@api-sales.example.com", initials: "NR", fictional: true },
     ],
     customers: [
       { id: "c-oneill", name: "O’Neill", note: "Illustrative account label from the call; spelling to confirm.", templateId: "oneill" },

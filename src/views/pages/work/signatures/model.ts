@@ -337,8 +337,8 @@ export function addSigner(id: string, name: string, email: string): string {
     let fields = e.fields;
     /* On a document with a signature block, drop the signer's fields into their column. */
     if (e.doc.kind === "seed" && DOCS[e.doc.key]) {
-      const us = Math.max(0, DOCS[e.doc.key].sides.findIndex((x) => /APO/i.test(x)));
-      const party = /@apo-sales\.example\.com$/i.test(email) ? us : 1 - us;
+      const us = Math.max(0, DOCS[e.doc.key].sides.findIndex((x) => /API Sales/i.test(x)));
+      const party = /@api-sales\.example\.com$/i.test(email) ? us : 1 - us;
       if (!e.signers.some((x) => x.party === party)) {
         s = { ...s, party };
         fields = [...fields, ...blockFields(sid, party)];

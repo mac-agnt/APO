@@ -76,7 +76,7 @@ function Picking() {
   const printNote = (id: string) => {
     const d = s.dispatches.find(x => x.id === id)!; const o = s.orders.find(x => x.id === d.orderId)!;
     const w = window.open("", "_blank", "width=720,height=900"); if (!w) { toast("Allow pop-ups to print the sample dispatch note.", "warn"); return; }
-    w.document.write("<!doctype html><title>" + d.noteRef + " sample dispatch note</title><body style='font:14px system-ui;padding:40px;color:#17212B'><div style='border:2px solid #8A4B08;color:#8A4B08;display:inline-block;padding:3px 8px;border-radius:4px'>Sample dispatch note · demo</div><h1>APO Sales · dispatch note " + d.noteRef + "</h1><p>Order " + o.id + " · customer PO " + o.po + " · " + (customer(s, o.customerId)?.name || "") + "<br>Dispatched " + fmtDateTime(d.at) + " by " + staffName(s, d.by) + "</p><table border=1 cellpadding=8 style='border-collapse:collapse;width:100%'><tr><th align=left>Item</th><th align=left>Description</th><th align=right>Qty</th></tr>"
+    w.document.write("<!doctype html><title>" + d.noteRef + " sample dispatch note</title><body style='font:14px system-ui;padding:40px;color:#17212B'><div style='border:2px solid #8A4B08;color:#8A4B08;display:inline-block;padding:3px 8px;border-radius:4px'>Sample dispatch note · demo</div><h1>API Sales · dispatch note " + d.noteRef + "</h1><p>Order " + o.id + " · customer PO " + o.po + " · " + (customer(s, o.customerId)?.name || "") + "<br>Dispatched " + fmtDateTime(d.at) + " by " + staffName(s, d.by) + "</p><table border=1 cellpadding=8 style='border-collapse:collapse;width:100%'><tr><th align=left>Item</th><th align=left>Description</th><th align=right>Qty</th></tr>"
       + d.lines.map(l => { const p = product(s, l.productId)!; return "<tr><td>" + p.code + "</td><td>" + p.desc + "</td><td align=right>" + fmtQty(l.qty, p.unit) + "</td></tr>"; }).join("") + "</table><p style='color:#666'>Fictional demo document. Not a real consignment.</p><script>print()</" + "script>");
     w.document.close();
   };
@@ -112,7 +112,7 @@ function Trackers() {
   const [view, setView] = useState<string>("live");
   const shown = view === "live" ? null : s.trackers.find(t => t.id === view);
   const rows = shown ? shown.rows : live;
-  const dl = (rowsIn: typeof live, vid: string) => download("APO-demo-" + c.name.replace(/[^a-z]/gi, "") + "-tracker-" + vid + "-" + stamp() + ".csv",
+  const dl = (rowsIn: typeof live, vid: string) => download("API-demo-" + c.name.replace(/[^a-z]/gi, "") + "-tracker-" + vid + "-" + stamp() + ".csv",
     toCsv([["Demo tracker (fictional data) · " + c.name + " · " + vid + " · as of " + fmtDateTime(shown?.at || Date.now())], tpl.cols, ...rowsIn.map(r => r.cells)]));
   return <>
     <div className="apo-spread"><div><h2>Customer trackers</h2><div className="apo-sub">Built from the same order and dispatch records. Each customer keeps its own column layout. Receipt of stock is not dispatch of an order.</div></div>
@@ -155,7 +155,7 @@ function Drafts() {
         <pre className="apo-note" style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", margin: "10px 0 0" }}>{d.text}</pre>
         <div className="apo-row" style={{ marginTop: 10 }}>
           <Btn onClick={async () => { try { await navigator.clipboard.writeText(d.text); setCopied(d.id); setTimeout(() => setCopied(""), 1800); } catch { toast("Clipboard blocked. Select the text and copy it manually.", "warn"); } }}>{copied === d.id ? "Copied" : "Copy text"}</Btn>
-          <Btn onClick={() => download("APO-demo-" + d.id + "-update.txt", "DEMO DRAFT (fictional data, not sent)\n\n" + d.text, "text/plain;charset=utf-8")}>Download report</Btn>
+          <Btn onClick={() => download("API-demo-" + d.id + "-update.txt", "DEMO DRAFT (fictional data, not sent)\n\n" + d.text, "text/plain;charset=utf-8")}>Download report</Btn>
           {d.state === "draft" && <Btn kind="primary" onClick={() => approveDraft(d.id)}>Approve draft</Btn>}
           {d.state === "approved" && <span className="apo-dim" style={{ fontSize: 12.5 }}>Approved by {staffName(s, d.approvedBy)} {d.approvedAt ? fmtDateTime(d.approvedAt) : ""}. Not sent: send from your own email.</span>}
           {fresh === "stale" && <Btn kind="ghost" onClick={() => createDraft(d.customerId)}>Regenerate from current data</Btn>}

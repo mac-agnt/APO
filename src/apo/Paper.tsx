@@ -19,7 +19,7 @@ export default function Paper({ s, n, sel, onPick }: { s: ApoState; n: DeliveryN
     <div style={{ color: "#5b6168" }}>Pipe, fittings & flanges · demo document</div>
     <div style={{ marginTop: "1.6em", display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".4em 1em" }}>
       <div><b>DELIVERY NOTE</b></div><div style={{ textAlign: "right" }}>No. {n.ref}</div>
-      <div>Deliver to: APO Sales, goods in</div><div style={{ textAlign: "right" }}>Date {fmtDate(n.date)}</div>
+      <div>Deliver to: API Sales, goods in</div><div style={{ textAlign: "right" }}>Date {fmtDate(n.date)}</div>
       <div>Carrier: own vehicle</div><div style={{ textAlign: "right" }}>Page 1 of 1</div>
     </div>
     <table>

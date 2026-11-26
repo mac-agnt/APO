@@ -9,9 +9,9 @@ export default function ApoSettings({ appearance }: { appearance?: React.ReactNo
   const s = useApo(); const ui = useUi(); const t = ui.settingsTab;
   return <div className="apo">
     {t === "organisation" && <>
-      <div className="apo-spread"><div><h2>Organisation</h2><div className="apo-sub">Working details from the discovery call. Branding is provisional until verified.</div></div><Chip tone="warn">Brand: {BRAND.brandVerification}</Chip></div>
+      <div className="apo-spread"><div><h2>Organisation</h2><div className="apo-sub">Working details from the discovery call. The company name is confirmed; other brand details are not.</div></div><Chip tone="warn">Legal and brand details: unverified</Chip></div>
       <div className="apo-card apo-scroll"><table className="apo-table"><tbody>
-        {[["Display name", BRAND.displayName + " (working name, transcription not independently verified)"], ["Product", BRAND.productDescriptor], ["Management contact", BRAND.contactName],
+        {[["Display name", BRAND.displayName], ["Product", BRAND.productDescriptor], ["Management contact", BRAND.contactName],
           ["Legal name", "Not set (unverified)"], ["Domain", "Not set (unverified)"], ["Address", "Not set (unverified)"], ["Logo", "Text mark only; no logo supplied"],
           ["Business", "Supplies pipe and fittings to data-centre projects internationally (from the call)"],
           ["Reported headcount", "About " + BRAND.reportedHeadcountLocal + " local, about " + BRAND.reportedHeadcountGroup + " including a parent company (structure unconfirmed)"],

@@ -1,4 +1,4 @@
-/* APO Sales client layer: a restrained steel-blue accent over Pulse tokens,
+/* API Sales client layer: a restrained steel-blue accent over Pulse tokens,
    plus the operational components (tables, chips, drawers, review). */
 :root{--apo-slate:#243748;--apo-steel:#245D83;--apo-pale:#EAF1F5;--apo-ink:#17212B;--apo-ok:#176B4B;--apo-warn:#8A4B08;--apo-bad:#B42318}
 [data-theme="harbour"]{

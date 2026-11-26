@@ -1,12 +1,12 @@
 /* Signatures (Work › Signatures): seed data for the e-sign tab.
    Re-skin per client like data.js: people, documents and wording all live here.
    Times are minutes before the page loads, so the demo always reads as recent.
-   APO Sales demo: every document is a sample with no legal effect. */
+   API Sales demo: every document is a sample with no legal effect. */
 
 const D = 1440, H = 60;
 
 /* Who is signed in. Envelopes with this email show "Your turn to sign". */
-export const SIGN_ME = { name: "Barry Carolan", email: "barry@apo-sales.example.com" };
+export const SIGN_ME = { name: "Barry Carolan", email: "barry@api-sales.example.com" };
 
 /* One colour per signer, in the order they are added. Muted enough to read on dark and light. */
 export const SIGN_COLORS = ["#5b8def", "#d98a3a", "#a07ad6", "#2fa39a"];
@@ -16,7 +16,7 @@ export const SIGN_WHERE = "Demo session";
 
 /* Closing clauses every seeded document shares. */
 export const SIGN_COMMON_CLAUSES = [
-  ["Demo document", "This is a sample made for the APO Sales demo. It is not a contract and has no legal effect."],
+  ["Demo document", "This is a sample made for the API Sales demo. It is not a contract and has no legal effect."],
   ["Records", "Signing records an acknowledgement in the demo audit trail only. Nothing is sent to a customer, supplier or business system."],
   ["Data", "All references, product codes and quantities are fictional fixtures."]
 ];
@@ -25,8 +25,8 @@ export const SIGN_COMMON_CLAUSES = [
 export const SIGN_DOCS = {
   "pilot-scope": {
     title: "Pilot Scope Acknowledgement, draft (demo)", ref: "DEMO-PILOT-001",
-    intro: "This draft records what a proposed pilot of Pulse for APO Sales would cover. It is for discussion only. Nothing in it is agreed.",
-    sides: ["For APO Sales, Management", "For the pilot team"],
+    intro: "This draft records what a proposed pilot of Pulse for API Sales would cover. It is for discussion only. Nothing in it is agreed.",
+    sides: ["For API Sales, Management", "For the pilot team"],
     clauses: [
       ["Scope", "Goods in, stock, orders and customer trackers, run on sample delivery notes and the demo product catalogue."],
       ["Length", "Proposed at 2 to 3 weeks. Start date to be agreed."],
@@ -38,7 +38,7 @@ export const SIGN_DOCS = {
   "dispatch-note": {
     title: "Dispatch Note DSP-4104-01 (sample)", ref: "DSP-4104-01",
     intro: "Sample dispatch note for sales order SO-4104, Winthrop, customer PO DEMO-WT-204.",
-    sides: ["Picked and packed, APO Sales", "Checked, APO Sales"],
+    sides: ["Picked and packed, API Sales", "Checked, API Sales"],
     clauses: [
       ["Order", "SO-4104 for Winthrop: 100 m of P07, DEMO-PIPE-004-CS40, 4-inch pipe A106 Gr B SCH40."],
       ["This dispatch", "40 m of P07 from P-01 Pipe yard."],
@@ -49,7 +49,7 @@ export const SIGN_DOCS = {
   "conversion": {
     title: "Unit Conversion Approval, DN-003 (demo)", ref: "DEMO-RCV-003",
     intro: "Approval to record delivery note DN-003 (Van Leeuwen — mentioned in call, sample document) in the catalogue unit.",
-    sides: ["Counted, APO Sales goods in", "Approved, APO Sales management"],
+    sides: ["Counted, API Sales goods in", "Approved, API Sales management"],
     clauses: [
       ["Paperwork", "DN-003 lists 12 lengths × 6 m of 4-inch pipe, A106 Gr B SCH40."],
       ["Catalogue unit", "P07, DEMO-PIPE-004-CS40, is held in metres."],
@@ -60,7 +60,7 @@ export const SIGN_DOCS = {
   "count-sheet": {
     title: "Stock Count Sheet, P17 and P18 (demo)", ref: "DEMO-CNT-017",
     intro: "Count sheet for the two catalogue items with no verified quantity.",
-    sides: ["Counted, APO Sales stock control", "Reviewed, APO Sales management"],
+    sides: ["Counted, API Sales stock control", "Reviewed, API Sales management"],
     clauses: [
       ["Items", "P17, DEMO-ELB-008-CS40, and P18, DEMO-FLG-006-CS150, both at A-02 Large-bore fittings."],
       ["Method", "Physical count against the system quantity. Any variance is raised as a decision, not adjusted by hand."],
@@ -70,7 +70,7 @@ export const SIGN_DOCS = {
   "tracker-format": {
     title: "Customer Tracker Format, O’Neill (demo)", ref: "DEMO-TRK-001",
     intro: "Sign-off of the tracker layout prepared for O’Neill. O’Neill is an illustrative label in this demo.",
-    sides: ["Prepared, APO Sales reporting", "Approved, APO Sales management"],
+    sides: ["Prepared, API Sales reporting", "Approved, API Sales management"],
     clauses: [
       ["Columns", "Reference, customer PO, product, quantity, status and a short note."],
       ["Rows", "Every open enquiry and order for the customer, one line each."],
@@ -81,7 +81,7 @@ export const SIGN_DOCS = {
   "receipt-record": {
     title: "Receipt Record, DN-005 (demo)", ref: "DEMO-RCV-005",
     intro: "Receipt record for delivery note DN-005 from Supplier E — demo, a sample document.",
-    sides: ["Counted, APO Sales goods in", "Checked, APO Sales stock control"],
+    sides: ["Counted, API Sales goods in", "Checked, API Sales stock control"],
     clauses: [
       ["Paperwork", "DN-005 read into lines and matched to the catalogue."],
       ["Count", "Every line counted and agreed with the paper. No gap."],
@@ -103,31 +103,31 @@ export const SIGN_ENVELOPES = [
   { id: "env-dn003", title: "DN-003 conversion approval (demo)", doc: "conversion", status: "waiting", sentAgo: 3 * H,
     message: "Barry, the DN-003 conversion to 72 m. Counted on my side, needs your approval before posting. Liam",
     signers: [
-      { name: "Liam Walsh", email: "liam@apo-sales.example.com", party: 0, state: "signed", viewedAgo: 3 * H - 2, signedAgo: 3 * H - 5 },
-      { name: "Barry Carolan", email: "barry@apo-sales.example.com", party: 1, me: true, state: "waiting" }
+      { name: "Liam Walsh", email: "liam@api-sales.example.com", party: 0, state: "signed", viewedAgo: 3 * H - 2, signedAgo: 3 * H - 5 },
+      { name: "Barry Carolan", email: "barry@api-sales.example.com", party: 1, me: true, state: "waiting" }
     ] },
   { id: "env-dispatch", title: "Dispatch note DSP-4104-01 (sample)", doc: "dispatch-note", status: "waiting", sentAgo: D + 2 * H,
     message: "Ciara, the sample dispatch note for the 40 m on SO-4104. Please check and sign. Dara",
     signers: [
-      { name: "Dara Murphy", email: "dara@apo-sales.example.com", party: 0, state: "signed", viewedAgo: D + 2 * H - 3, signedAgo: D + 2 * H - 6 },
-      { name: "Ciara Kelly", email: "ciara@apo-sales.example.com", party: 1, state: "viewed", viewedAgo: D }
+      { name: "Dara Murphy", email: "dara@api-sales.example.com", party: 0, state: "signed", viewedAgo: D + 2 * H - 3, signedAgo: D + 2 * H - 6 },
+      { name: "Ciara Kelly", email: "ciara@api-sales.example.com", party: 1, state: "viewed", viewedAgo: D }
     ] },
   { id: "env-pilot", title: "Pilot scope acknowledgement — draft (demo)", doc: "pilot-scope", status: "draft", editedAgo: 2 * D + 4 * H,
     message: "Draft for discussion. Nothing here is agreed. Barry",
     signers: [
-      { name: "Barry Carolan", email: "barry@apo-sales.example.com", party: 0, me: true, state: "waiting" }
+      { name: "Barry Carolan", email: "barry@api-sales.example.com", party: 0, me: true, state: "waiting" }
     ] },
   { id: "env-count", title: "P17 and P18 count sheet (demo)", doc: "count-sheet", status: "draft", editedAgo: D + 6 * H, signers: [] },
   { id: "env-tracker", title: "O’Neill tracker format sign-off (demo)", doc: "tracker-format", status: "signed", sentAgo: 4 * D,
     message: "Barry, the O’Neill tracker layout for sign-off. Niamh",
     signers: [
-      { name: "Niamh Ryan", email: "niamh@apo-sales.example.com", party: 0, state: "signed", viewedAgo: 4 * D - 3, signedAgo: 4 * D - 6 },
-      { name: "Barry Carolan", email: "barry@apo-sales.example.com", party: 1, me: true, state: "signed", signedAgo: 4 * D - 3 * H }
+      { name: "Niamh Ryan", email: "niamh@api-sales.example.com", party: 0, state: "signed", viewedAgo: 4 * D - 3, signedAgo: 4 * D - 6 },
+      { name: "Barry Carolan", email: "barry@api-sales.example.com", party: 1, me: true, state: "signed", signedAgo: 4 * D - 3 * H }
     ] },
   { id: "env-dn005", title: "DN-005 receipt record (demo)", doc: "receipt-record", status: "signed", sentAgo: 6 * D,
     message: "Ciara, DN-005 counted and agreed. Please check and sign. Liam",
     signers: [
-      { name: "Liam Walsh", email: "liam@apo-sales.example.com", party: 0, state: "signed", viewedAgo: 6 * D - 2, signedAgo: 6 * D - 4 },
-      { name: "Ciara Kelly", email: "ciara@apo-sales.example.com", party: 1, state: "signed", viewedAgo: 6 * D - 2 * H, signedAgo: 6 * D - 3 * H }
+      { name: "Liam Walsh", email: "liam@api-sales.example.com", party: 0, state: "signed", viewedAgo: 6 * D - 2, signedAgo: 6 * D - 4 },
+      { name: "Ciara Kelly", email: "ciara@api-sales.example.com", party: 1, state: "signed", viewedAgo: 6 * D - 2 * H, signedAgo: 6 * D - 3 * H }
     ] }
 ];

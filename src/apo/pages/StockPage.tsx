@@ -100,7 +100,7 @@ function Movements() {
     s.movements.slice().sort((a, b) => a.at - b.at).forEach(m => { if (m.includedInOpeningBaseline) { res[m.id] = null; return; } bal[m.productId] = (bal[m.productId] || 0) + m.qty; res[m.id] = bal[m.productId]; });
     return out.map(m => ({ m, bal: res[m.id] }));
   }, [s, pid, type, src]);
-  const exportCsv = () => download("APO-demo-movements-" + stamp() + ".csv", toCsv([["Demo export: fictional movements"], ["Movement", "Date", "Product", "Type", "Qty", "Unit", "Source", "Actor", "Sage ref (simulated)", "Balance effect", "Resulting balance"],
+  const exportCsv = () => download("API-demo-movements-" + stamp() + ".csv", toCsv([["Demo export: fictional movements"], ["Movement", "Date", "Product", "Type", "Qty", "Unit", "Source", "Actor", "Sage ref (simulated)", "Balance effect", "Resulting balance"],
     ...rows.map(({ m, bal }) => { const p = product(s, m.productId)!; return [m.id, fmtDateTime(m.at), p.code, m.type, String(m.qty), p.unit, m.sourceId, staffName(s, m.actor), m.sageRef || "", m.includedInOpeningBaseline ? "Included in opening baseline" : "Applied", bal === null ? "" : String(bal)]; })]));
   return <>
     <div className="apo-spread"><div><h2>Movements</h2><div className="apo-sub">Signed movements in each product’s stock unit. Historical documents already inside the opening count are shown but not applied again.</div></div>

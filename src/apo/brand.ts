@@ -1,8 +1,8 @@
-/* Client branding in one place. "APO Sales" is a provisional transcription
-   from the discovery call; replace these values once verified. */
+/* Client branding in one place. The name "API Sales" is confirmed; legal
+   name, domain, address and logo are still unverified. */
 export const BRAND = {
-  displayName: "APO Sales",
-  shortMark: "APO",
+  displayName: "API Sales",
+  shortMark: "API",
   productDescriptor: "Stock & Orders",
   greetingName: "Barry",
   contactName: "Barry Carolan",

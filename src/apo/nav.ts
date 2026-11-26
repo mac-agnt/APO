@@ -1,4 +1,4 @@
-/* UI state shared by the APO screens (not persisted) and a bridge to the
+/* UI state shared by the API screens (not persisted) and a bridge to the
    Pulse shell's page switcher. */
 import { useSyncExternalStore } from "react";
 import type { Ref } from "./types";

@@ -1,4 +1,4 @@
-/* Demo data and pure helpers for the Pulse prototype (APO Sales, Stock & Orders).
+/* Demo data and pure helpers for the Pulse prototype (API Sales, Stock & Orders).
    Every record here is a fictional fixture: DEMO- product codes, sample paperwork, no prices. */
 
 const INK="var(--ink)", BODY="var(--body)", DIM="var(--dim)", FAINT="var(--faint)";
@@ -56,12 +56,12 @@ const REC_SECTIONS = [
 ];
 
 const CONTACTS = [
-  ["Barry Carolan","Management","barry@apo-sales.example.com","APO Sales","staff","var(--accent)"],
-  ["Saoirse Byrne","Sales & customer orders","saoirse@apo-sales.example.com","APO Sales","staff","#9fd6f0"],
-  ["Liam Walsh","Goods in","liam@apo-sales.example.com","APO Sales","staff","#e6c78a"],
-  ["Ciara Kelly","Stock control","ciara@apo-sales.example.com","APO Sales","staff","#c8b4f0"],
-  ["Dara Murphy","Picking & dispatch","dara@apo-sales.example.com","APO Sales","staff","#a8e0c0"],
-  ["Niamh Ryan","Customer reporting & admin","niamh@apo-sales.example.com","APO Sales","staff","#e2a08c"],
+  ["Barry Carolan","Management","barry@api-sales.example.com","API Sales","staff","var(--accent)"],
+  ["Saoirse Byrne","Sales & customer orders","saoirse@api-sales.example.com","API Sales","staff","#9fd6f0"],
+  ["Liam Walsh","Goods in","liam@api-sales.example.com","API Sales","staff","#e6c78a"],
+  ["Ciara Kelly","Stock control","ciara@api-sales.example.com","API Sales","staff","#c8b4f0"],
+  ["Dara Murphy","Picking & dispatch","dara@api-sales.example.com","API Sales","staff","#a8e0c0"],
+  ["Niamh Ryan","Customer reporting & admin","niamh@api-sales.example.com","API Sales","staff","#e2a08c"],
   ["O’Neill buyer (demo)","Customer contact","Not on file","O’Neill","customer","#9fd6f0"],
   ["Mercury buyer (demo)","Customer contact","Not on file","Mercury","customer","#e6c78a"],
   ["Jones buyer (demo)","Customer contact","Not on file","Jones","customer","#c8b4f0"],
@@ -180,12 +180,12 @@ const REC_TEMPLATE_CATS = ["All","Records","Goods in","Stock","Notes","Ops"];
 /* ---- admin hub ---- */
 /* ---- admin hub: 13 settings areas in five groups ---- */
 const PEOPLE = [
-  ["Barry Carolan","Management","barry@apo-sales.example.com","APO Sales","active","Admin","2 min ago"],
-  ["Saoirse Byrne","Sales & customer orders","saoirse@apo-sales.example.com","APO Sales","active","Manager","12 min ago"],
-  ["Liam Walsh","Goods in","liam@apo-sales.example.com","APO Sales","active","Standard","34 min ago"],
-  ["Ciara Kelly","Stock control","ciara@apo-sales.example.com","APO Sales","active","Standard","1 h ago"],
-  ["Dara Murphy","Picking & dispatch","dara@apo-sales.example.com","APO Sales","active","Standard","2 h ago"],
-  ["Niamh Ryan","Customer reporting & admin","niamh@apo-sales.example.com","APO Sales","active","Standard","3 h ago"]
+  ["Barry Carolan","Management","barry@api-sales.example.com","API Sales","active","Admin","2 min ago"],
+  ["Saoirse Byrne","Sales & customer orders","saoirse@api-sales.example.com","API Sales","active","Manager","12 min ago"],
+  ["Liam Walsh","Goods in","liam@api-sales.example.com","API Sales","active","Standard","34 min ago"],
+  ["Ciara Kelly","Stock control","ciara@api-sales.example.com","API Sales","active","Standard","1 h ago"],
+  ["Dara Murphy","Picking & dispatch","dara@api-sales.example.com","API Sales","active","Standard","2 h ago"],
+  ["Niamh Ryan","Customer reporting & admin","niamh@api-sales.example.com","API Sales","active","Standard","3 h ago"]
 ];
 const ROLE_LEVELS = ["Admin","Manager","Standard","External"];
 const PERM_KEYS = [["view","View records"],["edit","Edit records"],["approve","Approve decisions"]];
@@ -298,7 +298,7 @@ const ADMIN_CARDS = [
   {id:"people", group:"ORGANISATION", title:"People & access", icon:"people", tint:"#6ad0f0",
    blurb:"Invite, suspend and offboard the people who use Pulse.",
    tags:["6 people","5 teams","4 locations"],
-   footer:"All demo accounts on apo-sales.example.com", action:"Review people",
+   footer:"All demo accounts on api-sales.example.com", action:"Review people",
    listLabel:"WHAT YOU CONTROL HERE",
    rows:[["Add, invite or remove staff","",""],["Create teams","5 teams"],["Assign managers","1 reporting line"],
      ["Set locations","A-01 · A-02 · P-01 · Q-01"],["Suspend accounts","none suspended"],["View last login","6 people tracked"]]},
@@ -315,7 +315,7 @@ const ADMIN_CARDS = [
    blurb:"Who reports to whom, and where stock sits.",
    tags:["4 locations","Europe/Dublin"],
    listLabel:"WHAT YOU CONTROL HERE",
-   rows:[["Company details","APO Sales"],["Teams","5"],["Locations","4, all fictional"],
+   rows:[["Company details","API Sales"],["Teams","5"],["Locations","4, all fictional"],
      ["Reporting lines","1"],["Working hours","Set during the pilot"],["Timezone","Europe/Dublin"]]},
 
   {id:"agents", group:"CONTROL", title:"Agents & AI controls", icon:"agent", tint:"var(--accent)",
@@ -398,7 +398,7 @@ const ADMIN_CARDS = [
    blurb:"Logo, accent colour, templates and how agents appear.",
    tags:["Accent colour","2 templates"],
    listLabel:"WHAT YOU CONTROL HERE",
-   rows:[["Company name","APO Sales"],["Pulse accent colour","theme default"],
+   rows:[["Company name","API Sales"],["Pulse accent colour","theme default"],
      ["Tracker templates","2"],["Agent appearance","12 faces · 6 shells"]]},
   {id:"appearance", group:"EXPERIENCE", title:"Appearance & themes", icon:"brand", tint:"#6ad0f0",
    blurb:"Pick a light or dark theme for how Pulse looks to you.",

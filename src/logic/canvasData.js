@@ -1,6 +1,6 @@
 /* Seed data for Work › Canvas (pages, sheets, trackers, pipelines and files).
    Re-skin per client like data.js: names, folders, people and contents.
-   APO Sales demo: every document here is a fictional fixture. No prices. */
+   API Sales demo: every document here is a fictional fixture. No prices. */
 
 /* People who own or edit things. "me" is whoever is signed in. */
 export const CANVAS_PEOPLE = {

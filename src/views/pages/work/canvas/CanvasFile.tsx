@@ -63,7 +63,7 @@ export default function CanvasFile({ doc, path, now, onSign, onCopyLink, onToast
               <div className="cv-paper-sign">
                 <div>
                   <span className="cv-script">Barry Carolan</span>
-                  <small>Barry Carolan, APO Sales</small>
+                  <small>Barry Carolan, API Sales</small>
                 </div>
                 <div className="cv-paper-seal">
                   <Ico d="shield" size={14} /> Signed with Pulse Signatures

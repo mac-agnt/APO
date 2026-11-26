@@ -1,4 +1,4 @@
-/* Typed operating model for the APO Sales demo. Every screen, chat answer,
+/* Typed operating model for the API Sales demo. Every screen, chat answer,
    agent run and export derives from one ApoState. */
 
 export type Unit = "each" | "metre";

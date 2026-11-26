@@ -3,7 +3,7 @@
    - series: repeat on ISO weekdays (1 = Monday ... 7 = Sunday)
    - events: day = days from this week's Monday (negative = earlier weeks)
    - tasks: due = days from today
-   APO Sales demo: fictional fixtures only. */
+   API Sales demo: fictional fixtures only. */
 
 export const CAL_PEOPLE = {
   me:      {name:"Barry Carolan", initials:"BC", tint:"var(--accent)"},
