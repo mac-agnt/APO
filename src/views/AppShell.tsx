@@ -19,6 +19,17 @@ import AgentStudio from "./overlays/AgentStudio";
 import NewRecordDialog from "./overlays/NewRecordDialog";
 import CommandPalette from "./overlays/CommandPalette";
 import BackgroundGallery from "./overlays/BackgroundGallery";
+import StockPage from "../apo/pages/StockPage";
+import GoodsInPage from "../apo/pages/GoodsInPage";
+import OrdersPage from "../apo/pages/OrdersPage";
+import ApoDashboard from "../apo/pages/ApoDashboard";
+import ApoActivity from "../apo/pages/ApoActivity";
+import ApoSettings from "../apo/pages/ApoSettings";
+import ApoRecords from "../apo/pages/ApoRecords";
+import { WorkTasks, ApoApprovals } from "../apo/pages/WorkTasks";
+import RecordDrawer from "../apo/RecordDrawer";
+import { Toasts } from "../apo/ui";
+import { BRAND } from "../apo/brand";
 
 type Props = { v: any };
 
@@ -33,14 +44,14 @@ export default function AppShell({ v }: Props) {
         <span style={css(v.railThumbStyle)} />
         <div style={css(cat(v.railRowStyle, "margin-bottom:22px"))}>
           <button className={cx("ix0", "ix1")} onClick={v.toggleRail} title={v.railLabel} style={{"width":"36px","height":"36px","flex":"none","border":"0","borderRadius":"var(--cta-r,11px)","background":"var(--accent-fill,var(--accent))","color":"var(--on-accent)","boxShadow":"var(--accent-glow,none)","cursor":"pointer","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"13px","fontWeight":"600","padding":"0","transition":"transform .2s var(--ease)"}}>
-            {"K"}
+            <span style={{"fontSize":"10.5px","letterSpacing":".02em"}}>{BRAND.shortMark}</span>
           </button>
           <span style={css(v.brandStyle)}>
             <span style={{"display":"block","fontSize":"15px","fontWeight":"600","letterSpacing":"-.3px","color":"var(--ink)"}}>
-              {"Kilbride Group"}
+              {BRAND.displayName}
             </span>
             <span style={{"display":"block","marginTop":"2px","fontSize":"9px","fontWeight":"500","letterSpacing":".16em","color":"var(--accent)"}}>
-              {"PULSE · OPERATIONS"}
+              {"STOCK & ORDERS · DEMO DATA"}
             </span>
           </span>
           {v.railOpen && (
@@ -97,14 +108,14 @@ export default function AppShell({ v }: Props) {
               </div>
               <div style={{"display":"flex","alignItems":"center","gap":"11px","marginTop":"12px"}}>
                 <div style={{"width":"40px","height":"40px","flex":"none","borderRadius":"999px","background":"var(--accent-soft)","color":"var(--accent)","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"13px","fontWeight":"600"}}>
-                  {"MK"}
+                  {"BC"}
                 </div>
                 <div style={{"minWidth":"0"}}>
                   <div style={{"fontSize":"17px","fontWeight":"600","letterSpacing":"-.3px","color":"var(--ink)","whiteSpace":"nowrap","overflow":"hidden","textOverflow":"ellipsis"}}>
-                    {"Martin Kilbride"}
+                    {BRAND.contactName}
                   </div>
                   <div style={{"fontSize":"12.5px","color":"var(--faint)","marginTop":"2px","whiteSpace":"nowrap","overflow":"hidden","textOverflow":"ellipsis"}}>
-                    {"Kilbride Group · Owner"}
+                    {BRAND.displayName + " · " + BRAND.contactRole}
                   </div>
                 </div>
               </div>
@@ -144,14 +155,14 @@ export default function AppShell({ v }: Props) {
             </button>
             <div style={css(cat(v.railRowStyle, "margin-top:10px;padding:12px 10px;border-top:1px solid var(--border)"))}>
               <div style={{"width":"40px","height":"40px","flex":"none","borderRadius":"12px","background":"var(--surface-2)","border":"1px solid var(--border)","color":"var(--body)","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"12px","fontWeight":"600","cursor":"pointer"}}>
-                {"MK"}
+                {"BC"}
               </div>
               <span style={css(v.brandStyle)}>
                 <span style={{"display":"block","fontSize":"14px","fontWeight":"500","color":"var(--ink)"}}>
-                  {"Martin Kilbride"}
+                  {BRAND.contactName}
                 </span>
                 <span style={{"display":"block","marginTop":"2px","fontSize":"12px","color":"var(--faint)"}}>
-                  {"Kilbride Group · Owner"}
+                  {BRAND.displayName + " · " + BRAND.contactRole}
                 </span>
               </span>
             </div>
@@ -191,6 +202,7 @@ export default function AppShell({ v }: Props) {
                       {txt(v.agent?.statusLabel)}
                     </div>
                   </div>
+                  <button className="apo-btn sm primary" onClick={v.runAgentNow} title="Run this agent on the current demo data">Run now</button>
                   <button className={cx("ix6", "ix1")} onClick={v.openBuilder} title="New agent" style={{"width":"32px","height":"32px","flex":"none","border":"1px solid var(--accent-line)","borderRadius":"999px","background":"var(--accent-faint)","color":"var(--accent)","cursor":"pointer","display":"flex","alignItems":"center","justifyContent":"center","transition":"background .2s var(--ease),transform .18s var(--ease)"}}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                       <path d="M12 5v14 M5 12h14" />
@@ -312,10 +324,10 @@ export default function AppShell({ v }: Props) {
                         <>
                           <div style={{"minWidth":"0"}}>
                             <div style={{"fontSize":"12px","fontWeight":"500","lineHeight":"1.2","whiteSpace":"nowrap"}}>
-                              {"Martin Kilbride"}
+                              {BRAND.contactName}
                             </div>
                             <div style={{"fontSize":"10.5px","color":"var(--faint)","lineHeight":"1.2"}}>
-                              {"Owner"}
+                              {BRAND.contactRole}
                             </div>
                           </div>
                         </>
@@ -387,11 +399,16 @@ export default function AppShell({ v }: Props) {
             </div>
           </>
         )}
-        {v.isDashboard && <DashboardKpiBand v={v} />}
+        {false && <DashboardKpiBand v={v} />}
         <div data-scroll-main="1" style={{"flex":"1","minHeight":"0","overflowY":"auto","overflowX":"hidden","scrollbarWidth":"none"}}>
           {v.isChat && <Home v={v} />}
-          {v.isWork && <Work v={v} />}
+          {v.isWork && !v.workTasks && <Work v={v} />}
+          {v.workTasks && <div className="apo"><WorkTasks /></div>}
+          {v.isStock && <StockPage />}
+          {v.isGoodsIn && <GoodsInPage />}
+          {v.isOrders && <OrdersPage />}
           {v.isRecords && <Records v={v} />}
+          {v.rec?.isApo && <div style={{"padding":"0 22px"}}><ApoRecords section={v.rec?.apoSection} /></div>}
           {v.rec?.isContacts && (
             <>
               <div style={{"display":"flex","flexDirection":"column","gap":"14px"}}>
@@ -472,7 +489,7 @@ export default function AppShell({ v }: Props) {
           )}
           {v.rec?.isFiles && <RecordsFiles v={v} />}
           {v.rec?.isOntology && <RecordsOntology v={v} />}
-          {v.isActivity && <Activity v={v} />}
+          {v.isActivity && <ApoActivity />}
           {v.act?.detailOpen && (
             <>
               <div onClick={v.act?.closeDetail} style={{"position":"fixed","inset":"0","zIndex":"68","background":"var(--scrim)","backdropFilter":"blur(6px)","display":"flex","justifyContent":"flex-end"}}>
@@ -576,10 +593,26 @@ export default function AppShell({ v }: Props) {
               </div>
             </>
           )}
-          {v.isSettings && <Settings v={v} />}
-          {v.isDashboard && <Dashboard v={v} />}
+          {v.isSettings && <ApoSettings appearance={
+            <div className="apo-card apo-pad" style={{"display":"flex","flexDirection":"column","gap":"14px"}}>
+              {arr(v.apoAppearance?.groups).map((g: any, gi: number) => (
+                <div key={gi}>
+                  <div className="apo-label" style={{"marginBottom":"8px"}}>{g.label}</div>
+                  <div style={{"display":"grid","gridTemplateColumns":"repeat(auto-fill,minmax(150px,1fr))","gap":"10px"}}>
+                    {arr(g.cards).map((c: any, ci: number) => (
+                      <button key={ci} onClick={c.pick} aria-pressed={c.on} style={css(c.cardStyle)}>
+                        <div style={css(c.mockStyle)}><span style={css(c.barStyle)} /><span style={css(c.cardMockStyle)} /><span style={css(c.dotStyle)} /><span style={css(c.lineStyle)} /></div>
+                        <div style={{"marginTop":"8px","fontSize":"12.5px","color":"var(--ink)"}}>{c.label}{c.on ? " · current" : ""}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div><button className="apo-btn" onClick={v.toggleBgMenu}>Home background…</button></div>
+            </div>} />}
+          {v.isDashboard && <ApoDashboard />}
           {v.isAgents && !v.agentsApprovals && <Agents v={v} />}
-          {v.agentsApprovals && <AgentsApprovals v={v} />}
+          {v.agentsApprovals && <ApoApprovals />}
         </div>
       </main>
       {v.showFab && (
@@ -822,6 +855,8 @@ export default function AppShell({ v }: Props) {
       {v.newRec?.open && <NewRecordDialog v={v} />}
       {v.paletteOpen && <CommandPalette v={v} />}
       {v.bgGallery?.open && <BackgroundGallery v={v} />}
+      <RecordDrawer />
+      <Toasts />
     </div>
     </>
   );
